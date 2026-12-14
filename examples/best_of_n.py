@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "breathmark[audio] @ git+https://github.com/rocity/breathmark",
+#     "breathmark[audio]",
 #     "faster-whisper",
 #     "av<17",      # faster-whisper 1.2.1 fails to open files with PyAV 19
 # ]

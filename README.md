@@ -14,7 +14,7 @@ Whisper gives you. The only dependency is numpy.
 ## Install
 
 ```
-pip install "breathmark[audio] @ git+https://github.com/rocity/breathmark"
+pip install "breathmark[audio]"
 ```
 
 `[audio]` adds soundfile, which the command line needs to read audio files. Leave it out if you pass arrays yourself.
@@ -43,7 +43,7 @@ report.issues       # ["pause between 'is' and 'it' (0.52 s)", "'Nobody' dragged
 sf.write("fixed.wav", fix(line.plain, words, y, sr, line.segments()), sr)
 ```
 
-[examples/best_of_n.py](examples/best_of_n.py) picks the best of several takes and repairs it.
+[examples/best_of_n.py](https://github.com/rocity/breathmark/blob/main/examples/best_of_n.py) picks the best of several takes and repairs it.
 
 From the command line:
 
