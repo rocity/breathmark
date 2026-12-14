@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "breathmark"
+description = "Markup for TTS scripts, a rhythm check for the takes, and pause repair at punctuation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "rocity" }]
+keywords = ["tts", "text-to-speech", "narration", "whisper", "prosody", "audio"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = ["numpy>=1.24"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+audio = ["soundfile>=0.12"]
+
+[project.scripts]
+breathmark = "breathmark.cli:main"
+
+[project.urls]
+Repository = "https://github.com/rocity/breathmark"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "soundfile>=0.12"]
+
+[tool.hatch.version]
+path = "src/breathmark/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
